@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afterhours.</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color: #f4e8c1;
+      background-color: #520e38;
+    }
+
+    /* TOP BAND — Burnt Amber */
+    .band-top {
+      background-color: #d94e1f;
+      padding: 18px 18px 28px 18px;
+    }
+
+    /* BOTTOM BAND — Deep Oxblood Plum */
+    .band-bottom {
+      background-color: #520e38;
+      padding: 28px 18px 34px 18px;
+    }
+
+    .grid-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 64% 36%;
+      column-gap: 24px;
+      align-items: start;
+    }
+
+    /* WIDE-TRACKED RECORD SLEEVE LABEL */
+    .sleeve-kicker {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: #520e38;
+      margin-bottom: 14px;
+      line-height: 1.6;
+    }
+
+    /* TOP LEFT IMAGE */
+    .img-top {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+
+    /* MAIN LEFT IMAGE */
+    .img-main {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+
+    .img-top img,
+    .img-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* TOP RIGHT HEADLINE */
+    .hero-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+    }
+
+    .hero-word {
+      font-size: clamp(46px, 6.8vw, 84px);
+      font-weight: 800;
+      letter-spacing: -0.055em;
+      line-height: 0.85;
+      color: #14080e;
+    }
+
+    /* RIGHT RAIL BODY */
+    .right-rail {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100%;
+      padding-top: 2px;
+      color: #f4e8c1;
+    }
+
+    .subhead {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 13px;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      margin-bottom: 22px;
+      max-width: 265px;
+      color: #f4e8c1;
+    }
+
+    /* WIDE-TRACKED RECORD CREDIT LINE */
+    .sleeve-sub {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #ff9c6e;
+      margin-bottom: 14px;
+    }
+
+    /* TRACK DIRECTORY */
+    .directory-label {
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .act-block {
+      margin-bottom: 14px;
+    }
+
+    .act-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+      color: #ff9c6e;
+    }
+
+    .track-list {
+      list-style: none;
+      font-size: 11px;
+      line-height: 1.34;
+      color: #f4e8c1;
+    }
+
+    .track-list li {
+      letter-spacing: -0.01em;
+    }
+
+    .cue-note {
+      font-size: 11px;
+      line-height: 1.3;
+      margin: 18px 0 26px 0;
+      max-width: 260px;
+      color: #e0b8c9;
+    }
+
+    /* WORDMARK FOOTER */
+    .wordmark {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      margin-bottom: 14px;
+      text-decoration: none;
+      color: #ff9c6e;
+      display: inline-block;
+    }
+
+    .wordmark sup {
+      font-size: 10px;
+      font-weight: 700;
+      vertical-align: super;
+      margin-left: 1px;
+    }
+
+    .footer-copy {
+      font-size: 11px;
+      line-height: 1.3;
+      max-width: 255px;
+      margin-bottom: 16px;
+      color: #f4e8c1;
+    }
+
+    .footer-copy a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .issue-nav {
+      font-size: 11px;
+      margin-top: 12px;
+      color: #e0b8c9;
+    }
+
+    .issue-nav a {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    .embed-wrap {
+      margin-top: 8px;
+      max-width: 300px;
+    }
+
+    @media (max-width: 780px) {
+      .grid-inner {
+        grid-template-columns: 1fr;
+        row-gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP COLOR-BLOCK BAND -->
+  <section class="band-top">
+    <div class="grid-inner">
+      <div class="img-top">
+        <img src="images/1.jpg" alt="Afterhours still 01" />
+      </div>
+
+      <div class="hero-col">
+        <p class="sleeve-kicker">
+          Mixed by Kiera<br />
+          Number Two
+        </p>
+        <div class="hero-word">After-<br />hours.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOTTOM COLOR-BLOCK BAND -->
+  <section class="band-bottom">
+    <div class="grid-inner">
+      <div class="img-main">
+        <img src="images/photo-main.jpg" alt="Afterhours still 02" />
+      </div>
+
+      <aside class="right-rail">
+        <div>
+          <p class="sleeve-sub">57 Min 18 Sec</p>
+          <h1 class="subhead">Last call.</h1>
+          <p class="lead">
+            15 tracks mixed by Kiera. Low-lit synth-funk, hazy alt-R&amp;B, and 3am indie sleaze. Best played front-to-back.
+          </p>
+
+          <p class="directory-label">Now Playing (Front-to-Back):</p>
+
+          <div class="act-block">
+            <p class="act-title">01 — 05</p>
+            <ul class="track-list">
+              <li>Chromeo – Needy Girl (122 / 6A)</li>
+              <li>Malcolm Todd, Omar Apollo – Bleed (124 / 8A)</li>
+              <li>Blood Orange – Desirée (118 / 8A)</li>
+              <li>Rihanna – Yeah, I Said It (64 / 9A)</li>
+              <li>KAYTRANADA, Syd – YOU'RE THE ONE (118 / 8A)</li>
+            </ul>
+          </div>
+
+          <div class="act-block">
+            <p class="act-title">06 — 10</p>
+            <ul class="track-list">
+              <li>Blood Orange, Samantha Urbani – You're Not Good Enough (120 / 8B)</li>
+              <li>Solange – Losing You (114 / 8B)</li>
+              <li>Mk.gee – Alesis (108 / 10B)</li>
+              <li>Miguel, Tame Impala – waves (Remix) (108 / 10B)</li>
+              <li>Portraits Of Tracy – The Party (106 / 9B)</li>
+            </ul>
+          </div>
+
+          <div class="act-block">
+            <p class="act-title">11 — 15</p>
+            <ul class="track-list">
+              <li>The Hellp – Here I Am (106 / 12A)</li>
+              <li>Air – Sexy Boy (112 / 7A)</li>
+              <li>Thieves Like Us – Drugs in My Body (117 / 7A)</li>
+              <li>N.E.R.D – You Know What (120 / 1A)</li>
+              <li>Magdalena Bay – Cry for Me (115 / 12B)</li>
+            </ul>
+          </div>
+
+          <p class="cue-note">
+            Issue 02 of 02.<br />
+            Companion to Loft Music (45:00).
+          </p>
+        </div>
+
+        <div>
+          <a class="wordmark" href="https://open.spotify.com/playlist/17Rt36CrgEykQDQ5o0Jybt" target="_blank" rel="noopener">
+            AFTERHOURS<sup>®</sup>
+          </a>
+
+          <p class="footer-copy">
+            57 minutes. No shuffle. Press play below or open directly on <a href="https://open.spotify.com/playlist/17Rt36CrgEykQDQ5o0Jybt" target="_blank" rel="noopener">Spotify</a>.
+          </p>
+
+          <div class="embed-wrap">
+            <iframe
+              style="border-radius:0px"
+              src="https://open.spotify.com/embed/playlist/17Rt36CrgEykQDQ5o0Jybt?utm_source=generator&theme=0"
+              width="100%"
+              height="152"
+              frameBorder="0"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <p class="issue-nav">
+            ← Previous: <a href="https://phil0473.github.io/loft-music/">Loft Music (Issue 01)</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</body>
+</html>
